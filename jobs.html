@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jobs</title>
+</head>
+<body>
+
+<h2>Available Jobs</h2>
+
+<!-- Add Job (Admin) -->
+<form method="POST" action="/add_job">
+    Job Title:<br>
+    <input type="text" name="title"><br>
+
+    Company:<br>
+    <input type="text" name="company"><br><br>
+
+    <button>Add Job</button>
+</form>
+
+<hr>
+
+<h3>Job List</h3>
+
+<ul>
+{% for job in jobs %}
+    <li>
+        {{ job[1] }} at {{ job[2] }}
+        <a href="/apply/{{ job[0] }}">Apply</a>
+    </li>
+{% endfor %}
+</ul>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</html>
